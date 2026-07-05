@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Terug naar FinApp</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #0A0A0A; color: #F2F2F2;
+           display: flex; flex-direction: column; align-items: center; justify-content: center;
+           min-height: 100vh; margin: 0; gap: 16px; }
+    a { background: #22C591; color: #0A0A0A; padding: 14px 28px; border-radius: 12px;
+        text-decoration: none; font-weight: 600; }
+    p { color: #888; }
+  </style>
+</head>
+<body>
+  <p>Bank gekoppeld ‚Äî terug naar de app‚Ä¶</p>
+  <a id="open" href="finapp://enablebanking-callback">Open de app</a>
+  <script>
+    // Forwardt alle query-parameters (code, state) naar het app-scheme.
+    // Geen logica, geen opslag: de authorization code passeert alleen.
+    var target = "finapp://enablebanking-callback" + window.location.search;
+    document.getElementById("open").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
